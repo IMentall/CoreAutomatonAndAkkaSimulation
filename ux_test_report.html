@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UX Test Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+        h1 { color: #2c3e50; }
+        h2 { margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .chart-row { display: flex; gap: 40px; align-items: flex-start; margin-bottom: 40px; flex-wrap: wrap; }
+        .chart-container { width: 400px; height: 300px; }
+        .stats-box {
+            background: #f9f9f9; padding: 20px; border-radius: 8px;
+            border: 1px solid #ddd; min-width: 250px;
+        }
+        .filter-bar {
+            background: #eceff1; padding: 15px; border-radius: 8px;
+            margin-bottom: 20px; display: flex; gap: 20px; align-items: center;
+        }
+        select { padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+        table { border-collapse: collapse; width: 100%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ccc; padding: 12px; text-align: left; }
+        th { background-color: #f0f0f0; cursor: pointer; }
+        tr:nth-child(even) { background-color: #fafafa; }
+        tr:hover { background-color: #f1f1f1; }
+        .status-success { color: #4caf50; font-weight: bold; }
+        .status-failed { color: #f44336; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>UX Test Report</h1>
+<div class="filter-bar">
+    <span><strong>Total:</strong> 200</span>
+    <span><strong>Successful tests:</strong> 177</span>
+    <span><strong>Failed tests:</strong> 23</span>
+    <span><strong>Success Rate:</strong> 88,50%</span>
+    <span><strong>Timeout (seconds):</strong> 1</span>
+</div>
+
+<div class="chart-row">
+    <div>
+        <h2>Success/Failure</h2>
+        <div class="chart-container"><canvas id="successChart"></canvas></div>
+    </div>
+    <div style="flex-grow: 1;">
+        <h2>Failure Reasons</h2>
+        <div class="chart-row">
+            <div class="chart-container"><canvas id="reasonChart"></canvas></div>
+            <div class="stats-box">
+                <ul id="reasonList">
+                    <li>Click missed: 14</li><li>Could not find button in time: 9</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Detail Report</h2>
+<div class="filter-bar">
+    <label>Result:
+        <select id="filterResult" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="success">Success</option>
+            <option value="failed">Failed</option>
+        </select>
+    </label>
+    <label>State: <select id="filterState" onchange="applyFilters()"><option value="">All</option></select></label>
+    <label>Reason: <select id="filterReason" onchange="applyFilters()"><option value="">All</option></select></label>
+</div>
+
+<table id="resultTable">
+    <thead>
+    <tr>
+        <th>Tester</th>
+        <th>Result</th>
+        <th>Final State</th>
+        <th>Reason / Message</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr><td>Tester-1</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-2</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-3</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-4</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-5</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-6</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-7</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-8</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-9</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-10</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-11</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-12</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-13</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-14</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-15</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-16</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-17</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-18</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-19</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-20</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-21</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-22</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-23</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-24</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-25</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-26</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-27</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-28</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-29</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-30</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-31</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-32</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-33</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-34</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-35</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-36</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-37</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-38</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-39</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-40</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-41</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-42</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-43</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-44</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-45</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-46</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-47</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-48</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-49</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-50</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-51</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-52</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-53</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-54</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-55</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-56</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-57</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-58</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-59</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-60</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-61</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-62</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-63</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-64</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-65</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-66</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-67</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-68</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-69</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-70</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-71</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-72</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-73</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-74</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-75</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-76</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-77</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-78</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-79</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-80</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-81</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-82</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-83</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-84</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-85</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-86</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-87</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-88</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-89</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-90</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-91</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-92</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-93</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-94</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-95</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-96</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-97</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-98</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-99</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-100</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-101</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-102</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-103</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-104</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-105</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-106</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-107</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-108</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-109</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-110</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-111</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-112</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-113</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-114</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-115</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-116</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-117</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-118</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-119</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-120</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-121</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-122</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-123</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-124</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-125</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-126</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-127</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-128</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-129</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-130</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-131</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-132</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-133</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-134</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-135</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-136</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-137</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-138</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-139</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-140</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-141</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-142</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-143</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-144</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-145</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-146</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-147</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-148</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-149</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-150</td><td>Failed</td><td>q1</td><td>Could not find button in time</td></tr><tr><td>Tester-151</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-152</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-153</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-154</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-155</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-156</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-157</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-158</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-159</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-160</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-161</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-162</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-163</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-164</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-165</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-166</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-167</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-168</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-169</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-170</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-171</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-172</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-173</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-174</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-175</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-176</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-177</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-178</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-179</td><td>Failed</td><td>qf2</td><td>Click missed</td></tr><tr><td>Tester-180</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-181</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-182</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-183</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-184</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-185</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-186</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-187</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-188</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-189</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-190</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-191</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-192</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-193</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-194</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-195</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-196</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-197</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-198</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-199</td><td>Success</td><td>qf1</td><td>Test passed</td></tr><tr><td>Tester-200</td><td>Success</td><td>qf1</td><td>Test passed</td></tr>
+    </tbody>
+</table>
+
+<script>
+    const successData = [177,23];
+    const reasonLabels = ['Click missed','Could not find button in time'];
+    const reasonValues = [14,9];
+
+    // Инициализация графиков
+    new Chart(document.getElementById('successChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Success', 'Failed'],
+            datasets: [{ data: successData, backgroundColor: ['#4caf50', '#f44336'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    new Chart(document.getElementById('reasonChart'), {
+        type: 'pie',
+        data: {
+            labels: reasonLabels,
+            datasets: [{
+                data: reasonValues,
+                backgroundColor: ['#f44336','#ff9800','#2196f3','#9c27b0','#00bcd4','#ffc107','#795548','#607d8b']
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    // Фильтрация
+    function applyFilters() {
+        const r = document.getElementById("filterResult").value.toLowerCase();
+        const s = document.getElementById("filterState").value.toLowerCase();
+        const re = document.getElementById("filterReason").value.toLowerCase();
+
+        const rows = document.querySelectorAll("#resultTable tbody tr");
+        rows.forEach(row => {
+            const txtResult = row.children[1].innerText.toLowerCase();
+            const txtState = row.children[2].innerText.toLowerCase();
+            const txtReason = row.children[3].innerText.toLowerCase();
+
+            const matches = (!r || txtResult.includes(r)) &&
+                (!s || txtState.includes(s)) &&
+                (!re || txtReason.includes(re));
+
+            row.style.display = matches ? "" : "none";
+        });
+    }
+
+    // Автозаполнение фильтров на основе данных таблицы
+    function fillFilters() {
+        const rows = document.querySelectorAll("#resultTable tbody tr");
+        const states = new Set();
+        const reasons = new Set();
+
+        rows.forEach(row => {
+            states.add(row.children[2].innerText);
+            reasons.add(row.children[3].innerText);
+        });
+
+        const fill = (id, set) => {
+            const el = document.getElementById(id);
+            [...set].sort().forEach(v => {
+                if(!v || v === "null") return;
+                let o = document.createElement("option");
+                o.value = v; o.textContent = v;
+                el.appendChild(o);
+            });
+        };
+
+        fill("filterState", states);
+        fill("filterReason", reasons);
+    }
+
+    window.onload = fillFilters;
+</script>
+</body>
+</html>

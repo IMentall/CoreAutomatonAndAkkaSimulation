@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UX Test Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+        h1 { color: #2c3e50; }
+        h2 { margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .chart-row { display: flex; gap: 40px; align-items: flex-start; margin-bottom: 40px; flex-wrap: wrap; }
+        .chart-container { width: 400px; height: 300px; }
+        .stats-box {
+            background: #f9f9f9; padding: 20px; border-radius: 8px;
+            border: 1px solid #ddd; min-width: 250px;
+        }
+        .filter-bar {
+            background: #eceff1; padding: 15px; border-radius: 8px;
+            margin-bottom: 20px; display: flex; gap: 20px; align-items: center;
+        }
+        select { padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+        table { border-collapse: collapse; width: 100%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ccc; padding: 12px; text-align: left; }
+        th { background-color: #f0f0f0; cursor: pointer; }
+        tr:nth-child(even) { background-color: #fafafa; }
+        tr:hover { background-color: #f1f1f1; }
+        .status-success { color: #4caf50; font-weight: bold; }
+        .status-failed { color: #f44336; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>UX Test Report</h1>
+<div class="filter-bar">
+    <span><strong>Total:</strong> {{totalTests}}</span>
+    <span><strong>Successful tests:</strong> {{successfulTests}}</span>
+    <span><strong>Failed tests:</strong> {{failedTests}}</span>
+    <span><strong>Success Rate:</strong> {{successRate}}</span>
+    <span><strong>Timeout (seconds):</strong> {{timeoutSeconds}}</span>
+</div>
+
+<div class="chart-row">
+    <div>
+        <h2>Success/Failure</h2>
+        <div class="chart-container"><canvas id="successChart"></canvas></div>
+    </div>
+    <div style="flex-grow: 1;">
+        <h2>Failure Reasons</h2>
+        <div class="chart-row">
+            <div class="chart-container"><canvas id="reasonChart"></canvas></div>
+            <div class="stats-box">
+                <ul id="reasonList">
+                    {{reasonStatsList}}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Detail Report</h2>
+<div class="filter-bar">
+    <label>Result:
+        <select id="filterResult" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="success">Success</option>
+            <option value="failed">Failed</option>
+        </select>
+    </label>
+    <label>State: <select id="filterState" onchange="applyFilters()"><option value="">All</option></select></label>
+    <label>Reason: <select id="filterReason" onchange="applyFilters()"><option value="">All</option></select></label>
+</div>
+
+<table id="resultTable">
+    <thead>
+    <tr>
+        <th>Tester</th>
+        <th>Result</th>
+        <th>Final State</th>
+        <th>Reason / Message</th>
+    </tr>
+    </thead>
+    <tbody>
+    {{testerTableRows}}
+    </tbody>
+</table>
+
+<script>
+    const successData = [{{successData}}];
+    const reasonLabels = [{{reasonLabels}}];
+    const reasonValues = [{{reasonValues}}];
+
+    // Инициализация графиков
+    new Chart(document.getElementById('successChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Success', 'Failed'],
+            datasets: [{ data: successData, backgroundColor: ['#4caf50', '#f44336'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    new Chart(document.getElementById('reasonChart'), {
+        type: 'pie',
+        data: {
+            labels: reasonLabels,
+            datasets: [{
+                data: reasonValues,
+                backgroundColor: ['#f44336','#ff9800','#2196f3','#9c27b0','#00bcd4','#ffc107','#795548','#607d8b']
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    // Фильтрация
+    function applyFilters() {
+        const r = document.getElementById("filterResult").value.toLowerCase();
+        const s = document.getElementById("filterState").value.toLowerCase();
+        const re = document.getElementById("filterReason").value.toLowerCase();
+
+        const rows = document.querySelectorAll("#resultTable tbody tr");
+        rows.forEach(row => {
+            const txtResult = row.children[1].innerText.toLowerCase();
+            const txtState = row.children[2].innerText.toLowerCase();
+            const txtReason = row.children[3].innerText.toLowerCase();
+
+            const matches = (!r || txtResult.includes(r)) &&
+                (!s || txtState.includes(s)) &&
+                (!re || txtReason.includes(re));
+
+            row.style.display = matches ? "" : "none";
+        });
+    }
+
+    // Автозаполнение фильтров на основе данных таблицы
+    function fillFilters() {
+        const rows = document.querySelectorAll("#resultTable tbody tr");
+        const states = new Set();
+        const reasons = new Set();
+
+        rows.forEach(row => {
+            states.add(row.children[2].innerText);
+            reasons.add(row.children[3].innerText);
+        });
+
+        const fill = (id, set) => {
+            const el = document.getElementById(id);
+            [...set].sort().forEach(v => {
+                if(!v || v === "null") return;
+                let o = document.createElement("option");
+                o.value = v; o.textContent = v;
+                el.appendChild(o);
+            });
+        };
+
+        fill("filterState", states);
+        fill("filterReason", reasons);
+    }
+
+    window.onload = fillFilters;
+</script>
+</body>
+</html>
